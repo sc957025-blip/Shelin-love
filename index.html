@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffb5d0">
+<title>Para Sherlin ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:Georgia,serif;
+ background:linear-gradient(145deg,#ffe4ef,#ffbad5,#fff1f7);
+ color:#853d60;overflow-x:hidden
+}
+header{text-align:center;padding:55px 15px 30px}
+h1{font-size:43px;color:#d64c8d;margin:12px}
+header p{font-size:17px}
+.heart{font-size:60px;animation:beat 1.3s infinite}
+@keyframes beat{50%{transform:scale(1.2)}}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;padding:12px}
+button{
+ border:0;border-radius:25px;padding:13px 17px;
+ background:#e66b9f;color:white;font-size:14px;
+ cursor:pointer;margin:4px
+}
+button:active{transform:scale(.96)}
+main{max-width:700px;margin:auto;padding:12px}
+.card{
+ background:#ffffffd9;border:1px solid white;
+ border-radius:23px;padding:24px;margin:17px 0;
+ text-align:center;box-shadow:0 8px 25px #c75c8930
+}
+h2{color:#d64c8d}
+#phrase{font-size:21px;line-height:1.7;min-height:110px;
+ display:flex;align-items:center;justify-content:center}
+input{
+ width:100%;padding:14px;border:1px solid #efa4c4;
+ border-radius:15px;font-size:16px;margin:10px 0
+}
+.result{padding:12px;border-bottom:1px solid #f4c5d9;line-height:1.6}
+footer{text-align:center;padding:30px}
+.small{font-size:13px;color:#ad6d89}
+.float{position:fixed;bottom:-40px;animation:up 8s linear forwards;pointer-events:none}
+@keyframes up{to{transform:translateY(-110vh) rotate(40deg);opacity:0}}
+#secret{display:none;line-height:1.8}
+
+/* SHERLIN ULTRA FLUIDO */
+html{scroll-behavior:smooth}
+*{-webkit-tap-highlight-color:transparent}
+button{touch-action:manipulation;transition:transform .15s ease}
+.gift-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gift{background:linear-gradient(145deg,#ffe0ed,#fff5fa);
+border:1px solid #f5b3d0;border-radius:20px;padding:22px 10px;
+text-align:center;cursor:pointer;font-size:18px;transition:transform .15s ease}
+.gift:active{transform:scale(.96)}
+.gift p{font-size:15px;line-height:1.7}
+@media(prefers-reduced-motion:reduce){
+*{animation:none!important;transition:none!important}
+}
+
+.is-scrolling .float{display:none!important}
+</style>
+</head>
+<body>
+
+<header>
+<div class="heart">💗</div>
+<h1>SHERLIN LOVE</h1>
+<p>Un pequeño universo creado para ti 🌸</p>
+<p>❤️ Para la persona más especial ❤️</p>
+</header>
+
+<nav>
+<button onclick="category('Todas')">❤️ Todas</button>
+<button onclick="category('Amor')">💕 Amor</button>
+<button onclick="category('Buenos días')">☀️ Buenos días</button>
+<button onclick="category('Buenas noches')">🌙 Buenas noches</button>
+<button onclick="category('Especiales')">🌹 Especiales</button>
+</nav>
+
+<main>
+
+<section class="card">
+<h2>💌 Una frase para Sherlin</h2>
+<div id="phrase">Sherlin, eres una de las personas más bonitas que llegaron a mi vida. ❤️</div>
+<button onclick="randomPhrase()">✨ Nueva frase</button>
+<button onclick="copyPhrase()">📋 Copiar</button>
+<p class="small" id="number"></p>
+</section>
+
+<section class="card">
+<h2>🌷 Encuentra una frase</h2>
+<input id="search" placeholder="Buscar frases..." oninput="searchPhrase()">
+<div id="results"></div>
+</section>
+
+<section class="card">
+<h2>💝 Mi carta para ti</h2>
+<p style="line-height:1.9">
+Querida Sherlin:<br><br>
+Quiero que sepas que eres una persona muy especial.
+Gracias por cada conversación, cada sonrisa y cada
+momento bonito. No necesitas hacer grandes cosas
+para alegrar un día. A veces, simplemente estar ahí
+ya significa muchísimo.<br><br>
+Nunca olvides lo valiosa que eres. Mereces respeto,
+tranquilidad, felicidad y muchísimas cosas bonitas.
+<br><br>
+Con mucho cariño. ❤️
+</p>
+</section>
+
+<section class="card">
+<h2>🔐 Mensaje secreto</h2>
+<p>Hay algo que quiero que leas...</p>
+<button onclick="secret()">Descubrir mensaje 💗</button>
+<p id="secret">
+Sherlin, si estás leyendo esto, quiero recordarte
+que eres única. No tienes que cambiar para agradar
+a nadie. Me encanta que seas tú misma. Espero que
+nunca te falten razones para sonreír. 🌸❤️
+</p>
+</section>
+
+<section class="card">
+<h2>🌙 Un deseo para ti</h2>
+<p>
+Que tus días estén llenos de alegría,
+que tus noches tengan tranquilidad
+y que nunca olvides lo maravillosa que eres.
+</p>
+<button onclick="wish()">✨ Otro deseo</button>
+<p id="wish"></p>
+</section>
+
+
+<section class="card" id="regalos">
+<h2>🎁 Regalos para Sherlin</h2>
+<p>Abre cada cajita y descubre tu sorpresa. 💗</p>
+<div class="gift-grid">
+<div class="gift" onclick="giftOpen(1)">🎁<br>Regalo 1
+<p id="gift1" hidden>Te deseo toda la felicidad del mundo. 🌸</p></div>
+<div class="gift" onclick="giftOpen(2)">💝<br>Regalo 2
+<p id="gift2" hidden>Eres una persona muy especial. ❤️</p></div>
+<div class="gift" onclick="giftOpen(3)">🎀<br>Regalo 3
+<p id="gift3" hidden>Nunca olvides lo mucho que vales. 💗</p></div>
+<div class="gift" onclick="giftOpen(4)">🌹<br>Regalo 4
+<p id="gift4" hidden>Que nunca te falten motivos para sonreír. 🌷</p></div>
+</div>
+</section>
+
+</main>
+
+<footer>
+💗 Hecho especialmente para Sherlin 💗
+<p class="small">SHERLIN LOVE · Siempre especial 🌸</p>
+</footer>
+
+<script>
+const beginnings=[
+"Quiero que sepas que",
+"Hay algo que pienso y es que",
+"Cada vez que recuerdo nuestros momentos",
+"Si pudiera regalarte algo",
+"Desde que te conocí",
+"En este pequeño universo",
+"Hoy quiero recordarte que",
+"Una cosa que nunca debes olvidar:",
+"Entre tantas personas",
+"Cuando pienso en ti",
+"Mi deseo más bonito es que",
+"Si las estrellas hablaran",
+"Quisiera que supieras que",
+"Para mí es muy bonito que",
+"En cada día encuentro una razón para decirte que",
+"Si pudiera escribirte mil cartas",
+"Hay personas que dejan huellas y",
+"Me gustaría que siempre recordaras que",
+"Cada sonrisa tuya me recuerda que",
+"Lo más bonito de conocerte es que",
+"Cuando llega la noche pienso que",
+"Si pudiera pedir un deseo",
+"Hoy y todos los días quiero decirte que",
+"En medio de tantas cosas bonitas",
+"Mi pensamiento favorito es que"
+];
+
+const endings=[
+"eres una persona muy especial.",
+"mereces toda la felicidad del mundo.",
+"tu sonrisa puede iluminar un día entero.",
+"nunca dejes de ser tú misma.",
+"eres alguien que vale muchísimo.",
+"los momentos bonitos contigo tienen mucho valor.",
+"ojalá siempre tengas motivos para sonreír.",
+"tu felicidad también importa.",
+"mereces cariño, respeto y tranquilidad.",
+"me alegra muchísimo haberte conocido.",
+"eres una persona única.",
+"la vida te regale miles de momentos hermosos.",
+"nunca dudes de lo mucho que vales.",
+"cada recuerdo bonito merece ser guardado.",
+"tu forma de ser es muy especial.",
+"siempre mereces lo mejor.",
+"no necesitas ser perfecta para ser maravillosa.",
+"ojalá tus sueños se hagan realidad.",
+"hay algo muy bonito en tu manera de ser.",
+"nunca pierdas esa luz que te caracteriza."
+];
+
+const phrases=[];
+const categories=['Amor','Especiales','Buenos días','Buenas noches'];
+
+beginnings.forEach((a,i)=>{
+ endings.forEach((b,j)=>{
+  phrases.push({
+   text:"Sherlin, "+a.charAt(0).toLowerCase()+a.slice(1)+" "+b,
+   category:categories[(i+j)%4]
+  });
+ });
+});
+
+const extras=[
+["Buenos días, Sherlin. Que hoy tengas muchas razones para sonreír. ☀️","Buenos días"],
+["Buenas noches, Sherlin. Descansa y recuerda lo especial que eres. 🌙","Buenas noches"],
+["Nunca olvides que mereces cosas bonitas. ❤️","Especiales"],
+["Gracias por formar parte de mis momentos favoritos. 💗","Amor"],
+["Que cada nuevo amanecer te acerque a tus sueños. 🌸","Buenos días"],
+["Espero que esta noche descanses y tengas dulces sueños. 🌙","Buenas noches"],
+["Eres una persona que merece ser valorada. 💕","Especiales"],
+["Hay sonrisas que se quedan en la memoria, y la tuya es una de ellas. ❤️","Amor"]
+];
+extras.forEach(x=>phrases.push({text:x[0],category:x[1]}));
+
+let selected='Todas';
+let current='';
+
+function filtered(){
+ return phrases.filter(p=>selected==='Todas'||p.category===selected);
+}
+
+function randomPhrase(){
+ const list=filtered();
+ const p=list[Math.floor(Math.random()*list.length)];
+ current=p.text;
+ document.getElementById('phrase').textContent=current;
+ document.getElementById('number').textContent=
+ 'Una de '+list.length+' frases disponibles 💗';
+}
+
+function category(c){
+ selected=c;
+ randomPhrase();
+ document.getElementById('search').value='';
+ document.getElementById('results').innerHTML='';
+}
+
+function copyPhrase(){
+ if(!current)return;
+ if(navigator.clipboard){
+ navigator.clipboard.writeText(current)
+ .then(()=>alert('¡Frase copiada! ❤️'))
+ .catch(()=>alert(current));
+ }else alert(current);
+}
+
+function secret(){
+ const s=document.getElementById('secret');
+ s.style.display=s.style.display==='block'?'none':'block';
+}
+
+function searchPhrase(){
+ const q=document.getElementById('search').value.toLowerCase();
+ const found=phrases.filter(p=>p.text.toLowerCase().includes(q));
+ document.getElementById('results').innerHTML=found.slice(0,30)
+ .map(p=>'<div class="result">'+
+ p.text.replace(/&/g,'&amp;').replace(/</g,'&lt;')+
+ '<br><button onclick="copyText(this)" >Copiar</button></div>').join('')
+ ||'No se encontraron frases 🌸';
+}
+
+function copyText(btn){
+ const t=btn.parentElement.firstChild.textContent;
+ if(navigator.clipboard)navigator.clipboard.writeText(t)
+ .then(()=>alert('Copiada ❤️')).catch(()=>alert(t));
+ else alert(t);
+}
+
+const wishes=[
+"Que nunca te falten motivos para sonreír. 🌸",
+"Que cada día te traiga una nueva alegría. 💗",
+"Que tus sueños encuentren su camino. ✨",
+"Que siempre estés rodeada de personas que te valoren. ❤️",
+"Que la vida te sorprenda con momentos maravillosos. 🌷"
+];
+
+function wish(){
+ document.getElementById('wish').textContent=
+ wishes[Math.floor(Math.random()*wishes.length)];
+}
+
+let heartTimer = null;
+let scrolling = false;
+let lastHeart = 0;
+
+function startHearts(){
+ if(heartTimer || document.hidden) return;
+ heartTimer = setInterval(()=>{
+  if(scrolling || document.hidden) return;
+  const now = Date.now();
+  if(now-lastHeart < 2200) return;
+  lastHeart = now;
+
+  const h = document.createElement('div');
+  h.className = 'float';
+  h.textContent = ['💗','💕','🌸','💖','🌷'][Math.floor(Math.random()*5)];
+  h.style.left = Math.random()*95+'vw';
+  h.style.fontSize = '18px';
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),5000);
+ },1000);
+}
+
+window.addEventListener('scroll',()=>{
+ scrolling = true;
+ document.body.classList.add('is-scrolling');
+ clearTimeout(window.scrollEndTimer);
+ window.scrollEndTimer = setTimeout(()=>{
+  scrolling = false;
+  document.body.classList.remove('is-scrolling');
+ },180);
+},{passive:true});
+
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden){
+  clearInterval(heartTimer);
+  heartTimer = null;
+ }else{
+  startHearts();
+ }
+});
+
+startHearts();
+
+
+randomPhrase();
+
+function giftOpen(n){
+ const e=document.getElementById('gift'+n);
+ e.hidden=!e.hidden;
+}
+
+</script>
+</body>
+</html>
